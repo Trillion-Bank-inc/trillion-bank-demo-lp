@@ -601,3 +601,64 @@
 @media (max-width: 699px) { .band-link .pk { grid-column: 1; grid-row: auto; justify-self: start; } }
 @media (max-width: 899px) { .git__orbs { flex-direction: column; align-items: stretch; } .git__o .pk { width: 100%; justify-content: space-between; } }
 @media (prefers-reduced-motion: reduce) { .pk, .pk__dot { translate: none !important; } .pk__dot::after, .pk__dot i { animation: none !important; } }
+
+/* Business の2枚のカード：光の円を右下へ小さく。矢印はボタンと同じ丸に */
+.pair__card::before { right: -26%; bottom: -46%; width: 62%; opacity: .7; }
+.pair__card .pair__go { position: absolute; right: clamp(28px, 3vw, 44px); bottom: clamp(28px, 3vw, 44px); width: 52px; height: 52px; margin: 0; background: #fff; }
+.pair__card .pair__go i { background: var(--blue); }
+.pair__card--b .pair__go i { background: #10182b; }
+.pair__card:hover .pair__go { scale: 1.12; }
+.pair__card:hover .pair__go i { animation: goArrow .6s var(--gp-emph); }
+.pair__card:hover .pair__go::after { box-shadow: 0 0 0 1px #fff; animation: goRing 1.2s ease-out infinite; }
+.pair__copy { position: relative; z-index: 1; }
+
+/* =========================================================================
+   Insights（オウンドメディア）
+   ========================================================================= */
+.ins { padding: clamp(56px, 6vw, 96px) var(--gutter) clamp(80px, 8vw, 128px); background: #f2f4f7; }
+.ins__inner { max-width: var(--max); margin: 0 auto; }
+.ins__h { margin-top: clamp(64px, 6vw, 96px); }
+.ilead a { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(20px, 2.4vw, 36px); border-radius: 28px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 40px 80px -60px rgba(16, 24, 43, .55); }
+.ilead__img, .ipick__img { display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; }
+.ilead__img img, .ipick__img img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--gp-emph); }
+.ilead a:hover .ilead__img img, .ipick a:hover .ipick__img img { scale: 1.05; }
+.ilead__body { display: grid; gap: 14px; justify-items: start; }
+.ilead__label { font: 600 clamp(40px, 4.6vw, 72px)/.9 var(--font); letter-spacing: -.04em; color: var(--blue); }
+.ilead__title { font-size: clamp(22px, 2.2vw, 32px); font-weight: 700; line-height: 1.5; }
+.ilead__desc, .ipick__desc { font-size: 16px; line-height: 1.9; color: var(--ink-soft); }
+.ilead time, .ipick time { font-family: var(--font); font-size: 14px; color: var(--muted); }
+.ilead__more { margin-top: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.ilead a:hover .ilead__more .pk__dot { scale: 1.12; background: var(--blue); }
+.ipicks { margin-top: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+.ipick a { display: grid; gap: 12px; justify-items: start; height: 100%; padding: clamp(16px, 1.8vw, 24px); border-radius: 22px; background: #fff; color: var(--ink); text-decoration: none; transition: translate .5s var(--gp-out), box-shadow .5s var(--gp-out); }
+.ipick a:hover { translate: 0 -4px; box-shadow: 0 30px 60px -40px rgba(16, 24, 43, .5); }
+.ipick__title { font-size: clamp(19px, 1.6vw, 24px); font-weight: 700; line-height: 1.55; }
+.ipick a:hover .ipick__title, .ilead a:hover .ilead__title { color: var(--blue); }
+.ithemes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: clamp(64px, 6vw, 96px); padding: 22px 26px; border-radius: 18px; background: var(--blue); color: #fff; }
+.ithemes p { font: 600 28px var(--font); letter-spacing: -.02em; }
+.ithemes ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.ithemes a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; font-weight: 700; text-decoration: none; transition: background-color .3s, color .3s; }
+.ithemes a span { font: 700 13px var(--font); opacity: .8; }
+.ithemes a:hover { background: #fff; color: var(--blue); }
+.ishelf { margin-top: clamp(56px, 6vw, 88px); }
+.ishelf__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding-bottom: 16px; margin-bottom: clamp(20px, 2.4vw, 32px); border-bottom: 1px solid #d9dde4; }
+.ishelf__head h2 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; }
+.ishelf__no { font: 700 16px var(--font); color: var(--blue); }
+.ishelf__n { font-size: 14px; font-weight: 700; color: var(--muted); }
+.ishelf__all { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--blue); text-underline-offset: 4px; }
+@media (max-width: 899px) { .ilead a { grid-template-columns: minmax(0, 1fr); } .ipicks { grid-template-columns: minmax(0, 1fr); } }
+
+.ilead__img, .ipick__img { width: 100%; }
+.ishelves .ins__h { margin-bottom: clamp(8px, 1vw, 16px); }
+.ishelf { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2.6fr) auto; gap: 8px clamp(24px, 3vw, 48px); align-items: start; margin-top: 0; padding: clamp(24px, 2.6vw, 36px) 0; border-top: 1px solid #d9dde4; }
+.ishelf:last-child { border-bottom: 1px solid #d9dde4; }
+.ishelf__h { display: flex; align-items: baseline; gap: 14px; font-size: clamp(22px, 2vw, 30px); font-weight: 700; }
+.ishelf__list { display: grid; }
+.ishelf__list a { display: grid; grid-template-columns: auto minmax(0, 1fr) 34px; align-items: center; gap: 20px; min-height: 56px; padding: 6px 0; color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1.6; text-decoration: none; }
+.ishelf__list time { font: 500 14px var(--font); color: var(--muted); }
+.ishelf__list i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); transition: background-color .3s, scale .4s var(--gp-out); }
+.ishelf__list i::before { content: ""; width: 10px; height: 10px; background: #fff; clip-path: polygon(0 42%, 58% 42%, 58% 10%, 100% 50%, 58% 90%, 58% 58%, 0 58%); }
+.ishelf__list a:hover span { color: var(--blue); }
+.ishelf__list a:hover i { background: var(--blue); scale: 1.12; }
+.ishelf__all { margin: 0; align-self: center; }
+@media (max-width: 899px) { .ishelf { grid-template-columns: minmax(0, 1fr); } .ishelf__list a { grid-template-columns: minmax(0, 1fr) 34px; } .ishelf__list time { grid-column: 1 / -1; } }

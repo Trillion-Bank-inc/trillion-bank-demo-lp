@@ -213,6 +213,75 @@ def article_page(a, arts):
     return page(f"{a['title']}｜Trillion Bank", a['description'], 'news', body, head)
 
 
+def insights_page(arts):
+    """オウンドメディア：いちばん新しい記事を大きく、つぎの2本をピックアップ、テーマごとの棚。"""
+    lead, picks = arts[0], arts[1:3]
+    cats = []
+    for a in arts:
+        if a['category'] not in cats:
+            cats.append(a['category'])
+    shelves = []
+    for c in cats:
+        items = [a for a in arts if a['category'] == c]
+        rows = ''.join(f'<li><a href="{a["url"]}"><time datetime="{a["date"]}">{ymd(a["date"])}</time><span>{E(a["title"])}</span><i aria-hidden="true"></i></a></li>' for a in items[:5])
+        shelves.append(f"""<section class="ishelf" aria-labelledby="sh-{len(shelves)}">
+      <h2 class="ishelf__h" id="sh-{len(shelves)}"><span class="ishelf__no">{len(shelves) + 1:02d}</span>{E(c)}</h2>
+      <ul class="ishelf__list">{rows}</ul>
+      <a class="ishelf__all" href="news.html#cat={E(c)}">すべて見る</a>
+    </section>""")
+    pick_html = '\n'.join(f"""<li class="ipick">
+          <a href="{a['url']}">
+            <span class="ipick__img"><img src="{a['img']}" alt="" width="1200" height="750" loading="lazy" decoding="async"></span>
+            <span class="nlc__tag">{E(a['category'])}</span>
+            <span class="ipick__title">{E(a['title'])}</span>
+            <time datetime="{a['date']}">{ymd(a['date'])}</time>
+          </a>
+        </li>""" for a in picks)
+    body = f"""<section class="phero" aria-labelledby="ph-title">
+  <div class="phero__inner">
+    {bp.crumbs('Insights')}
+    <p class="phero__en" aria-hidden="true">Insights</p>
+    <h1 class="phero__title" id="ph-title"><span class="nb">AI時代の情報流通を、</span><span class="nb">ひもとくメディア</span></h1>
+    <p class="phero__lead">AI検索と、AIデータの権利を、ふつうの言葉で。</p>
+  </div>
+</section>
+
+<section class="ins" aria-label="記事">
+  <div class="ins__inner">
+    <article class="ilead">
+      <a href="{lead['url']}">
+        <span class="ilead__img"><img src="{lead['img']}" alt="" width="1200" height="750" decoding="async"></span>
+        <span class="ilead__body">
+          <span class="ilead__label">Latest</span>
+          <span class="nlc__tag">{E(lead['category'])}</span>
+          <span class="ilead__title">{E(lead['title'])}</span>
+          <span class="ilead__desc">{E(lead['description'])}</span>
+          <time datetime="{lead['date']}">{ymd(lead['date'])}</time>
+          <span class="pk ilead__more"><span class="pk__t">記事を読む</span><span class="pk__dot" aria-hidden="true"><i></i></span></span>
+        </span>
+      </a>
+    </article>
+
+    {f'<h2 class="sec-h ins__h"><span class="sec-h__en" aria-hidden="true">Pick up</span><span class="sec-h__ja">注目の記事</span></h2><ul class="ipicks">{pick_html}</ul>' if picks else ''}
+
+    <div class="ishelves">
+    <h2 class="sec-h ins__h"><span class="sec-h__en" aria-hidden="true">By theme</span><span class="sec-h__ja">テーマ別</span></h2>
+    {chr(10).join(shelves)}
+    </div>
+  </div>
+</section>
+
+<section class="band-link" aria-label="記事のテーマのご相談">
+  <div class="band-link__inner">
+    <p class="band-link__en" aria-hidden="true">Ask us</p>
+    <p class="band-link__txt">取り上げてほしいテーマ・取材のご依頼は、お問い合わせからどうぞ。</p>
+    <a class="pk" href="https://trillion-bank.jp/trillionbank/contact/"><span class="pk__en">Contact</span><span class="pk__t">お問い合わせ</span><span class="pk__dot" aria-hidden="true"><i></i></span></a>
+  </div>
+</section>"""
+    out = bp.HEAD.format(title='Insights（オウンドメディア）｜株式会社Trillion Bank', desc='Trillion Bank Insights：AI検索・AIデータ権利・情報の価値を、ふつうの言葉でひもとくオウンドメディア。', page='insights', body=body)
+    return bp.fill_markers(out, 'insights')
+
+
 def main():
     arts = [parse(p) for p in glob.glob(P('content', 'news', '*.md')) if not os.path.basename(p).startswith('_')]
     arts.sort(key=lambda a: (a['date'], a['slug']), reverse=True)
@@ -226,6 +295,7 @@ def main():
         open(P(a['url']), 'w', encoding='utf-8').write(bp.fill_markers(out.replace('<!-- SITE:contact -->\n<!-- /SITE:contact -->\n</main>', contact + '\n</main>'), 'news'))
     out = list_page(arts).replace('{{contact}}', '')
     open(P('news.html'), 'w', encoding='utf-8').write(bp.fill_markers(out, 'news'))
+    open(P('insights.html'), 'w', encoding='utf-8').write(insights_page(arts))
     # トップの「News」：新しい4件
     idx = open(P('index.html'), encoding='utf-8').read()
     cards = '\n'.join(f'''        <li class="reveal"><a class="ncard" href="{a['url']}" data-cursor="Read">
@@ -238,7 +308,7 @@ def main():
         raise SystemExit('index.html に <ul class="ncards"> が見つかりません')
     idx = re.sub(r'(<a class="more" href=")[^"]*("[^>]*>すべて見る)', r'\1news.html\2', idx)
     open(P('index.html'), 'w', encoding='utf-8').write(idx)
-    print(f'ニュース：{len(arts)}件（news.html・記事のページ・トップの4件を更新）')
+    print(f'ニュース：{len(arts)}件（news.html・insights.html・記事のページ・トップの4件を更新）')
 
 
 if __name__ == '__main__':

@@ -144,3 +144,11 @@
     b.addEventListener('pointerleave', () => { ['--dx', '--dy', '--bx', '--by'].forEach((k) => b.style.removeProperty(k)); });
   });
 })();
+
+/* news.html#cat=分類 で開いたら、その分類で絞り込む */
+(() => {
+  const m = decodeURIComponent(location.hash).match(/^#cat=(.+)$/);
+  if (!m) return;
+  const b = Array.from(document.querySelectorAll('.npill[data-cat]')).find((x) => x.dataset.cat === m[1]);
+  if (b) { b.click(); const f = document.querySelector('.nfilter'); if (f) f.scrollIntoView({ block: 'start' }); }
+})();
