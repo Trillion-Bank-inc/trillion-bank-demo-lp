@@ -662,3 +662,40 @@
 .ishelf__list a:hover i { background: var(--blue); scale: 1.12; }
 .ishelf__all { margin: 0; align-self: center; }
 @media (max-width: 899px) { .ishelf { grid-template-columns: minmax(0, 1fr); } .ishelf__list a { grid-template-columns: minmax(0, 1fr) 34px; } .ishelf__list time { grid-column: 1 / -1; } }
+
+/* =========================================================================
+   Partners：協業・実証の企業のロゴを、奥行きのある白いタイルで浮かべる。
+   面全体はカーソルの方へ少し傾き、タイルはそれぞれの高さでゆっくり上下する。
+   ホバーしたタイルは手前へ出てくる
+   ========================================================================= */
+.ptn { padding: clamp(80px, 8vw, 128px) var(--gutter); background: #f2f4f7; overflow: hidden; }
+.ptn[hidden] { display: none !important; }
+.ptn__inner { max-width: var(--max); margin: 0 auto; }
+.ptn__stage { margin-top: clamp(40px, 4vw, 64px); perspective: 1400px; perspective-origin: 50% 30%; }
+.ptn__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: clamp(18px, 2vw, 32px); transform-style: preserve-3d; transform: rotateX(calc(14deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg)); transition: transform .9s var(--gp-out); }
+.ptn__tile { position: relative; transform-style: preserve-3d; opacity: 0; transform: translateZ(-240px) translateY(60px); transition: opacity .9s var(--gp-out) calc(var(--i) * 70ms), transform 1.1s var(--gp-emph) calc(var(--i) * 70ms); }
+.ptn.is-in .ptn__tile { opacity: 1; transform: translateZ(calc(var(--z) * 1px)); }
+.ptn__tile > a, .ptn__tile > div { position: relative; display: grid; gap: 12px; justify-items: center; color: var(--ink); text-decoration: none; transform-style: preserve-3d; animation: ptnFloat 6s ease-in-out calc(var(--i) * -.9s) infinite; }
+/* 床に落ちる影：タイルが浮くと小さく薄くなる */
+.ptn__tile::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 18px; height: 22px; border-radius: 50%; background: rgba(16, 24, 43, .22); filter: blur(14px); transform: translateZ(-40px); animation: ptnShadow 6s ease-in-out calc(var(--i) * -.9s) infinite; pointer-events: none; }
+.ptn__face { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; padding: 14% 16%; border-radius: 22px; background: linear-gradient(160deg, #fff 55%, #eef2ff); box-shadow: inset 0 0 0 1px rgba(16, 24, 43, .06), 0 1px 0 #fff inset, 0 30px 50px -34px rgba(16, 24, 43, .55); transform: translateZ(0); transition: transform .6s var(--gp-emph), box-shadow .6s var(--gp-out); }
+.ptn__face img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.05); opacity: .78; transition: filter .5s, opacity .5s; }
+.ptn__word { font-size: clamp(17px, 1.5vw, 21px); font-weight: 700; line-height: 1.5; text-align: center; color: var(--ink); }
+.ptn__kind { font-size: 13px; font-weight: 700; color: var(--blue); }
+.ptn__tile:hover > *, .ptn__tile:focus-within > * { animation-play-state: paused; }
+.ptn__tile:hover .ptn__face, .ptn__tile:focus-within .ptn__face { transform: translateZ(70px) rotateX(-6deg); box-shadow: inset 0 0 0 1px rgba(22, 75, 255, .35), 0 50px 70px -36px rgba(16, 24, 43, .6); }
+.ptn__tile:hover .ptn__face img, .ptn__tile:focus-within .ptn__face img { filter: none; opacity: 1; }
+.ptn__tile a:focus-visible { outline: none; }
+.ptn__tile a:focus-visible .ptn__face { outline: 3px solid var(--ink); outline-offset: 4px; }
+@keyframes ptnFloat { 0%, 100% { translate: 0 0 0; } 50% { translate: 0 -12px 18px; } }
+@keyframes ptnShadow { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: .55; scale: .86; } }
+@media (prefers-reduced-motion: reduce) {
+  .ptn__grid { transform: none !important; }
+  .ptn__tile { opacity: 1; transform: none !important; transition: none; }
+  .ptn__tile > a, .ptn__tile > div, .ptn__tile::after { animation: none !important; }
+}
+.ptn__stage { perspective: 2200px; }
+.ptn__grid { transform: rotateX(calc(9deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg)); }
+.ptn__tile > a, .ptn__tile > div { min-width: 0; }
+.ptn__face { position: relative; overflow: hidden; }
+.ptn__face img { position: absolute; inset: 18% 20%; width: 60%; height: 64%; }

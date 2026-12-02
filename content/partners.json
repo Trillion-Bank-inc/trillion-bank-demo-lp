@@ -1,0 +1,12 @@
+{
+  "title": "協業・実証の企業",
+  "_how": "items に企業を足すと、トップと Business のタイルが増えます。掲載の了解をいただいた企業だけを入れてください。logo（assets/partners/ の画像）があればそれを、なければ domain のサイトからロゴを自動で取ります。kind はタイルの下の小さなラベルです。",
+  "_example": {
+    "name": "株式会社サンプル",
+    "domain": "example.co.jp",
+    "url": "https://example.co.jp/",
+    "kind": "AirReach 導入",
+    "logo": "assets/partners/sample.svg"
+  },
+  "items": []
+}

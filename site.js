@@ -152,3 +152,20 @@
   const b = Array.from(document.querySelectorAll('.npill[data-cat]')).find((x) => x.dataset.cat === m[1]);
   if (b) { b.click(); const f = document.querySelector('.nfilter'); if (f) f.scrollIntoView({ block: 'start' }); }
 })();
+
+/* Partners：見えたらタイルが奥から浮かび上がる。面全体はカーソルの方へ少し傾く */
+(() => {
+  const sec = document.querySelector('.ptn:not([hidden])');
+  if (!sec) return;
+  const grid = sec.querySelector('.ptn__grid');
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('is-in'); o.disconnect(); } }), { threshold: 0.2 }).observe(sec);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  sec.addEventListener('pointermove', (e) => {
+    const r = grid.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+    const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+    grid.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+    grid.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+  });
+  sec.addEventListener('pointerleave', () => { grid.style.removeProperty('--rx'); grid.style.removeProperty('--ry'); });
+})();
